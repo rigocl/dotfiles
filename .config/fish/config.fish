@@ -1,5 +1,9 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 
+# CachyOS aliases hw to `hwinfo --short`. That alias shadows hw, the herdr workspace
+# tool in ~/.local/bin, so drop it here. `hwinfo --short` still works by its own name.
+functions -e hw
+
 # overwrite greeting
 # potentially disabling fastfetch
 #function fish_greeting
@@ -148,3 +152,7 @@ if status is-interactive
         end
     end
 end
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/rigo/.local/bin" $PATH
